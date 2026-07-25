@@ -1,61 +1,112 @@
 # Driver Drowsiness Detection System
 
-This project implements a real-time driver drowsiness detection system using a webcam and a Deep Learning model (ResNet18). It captures video frames from the webcam, processes them, and predicts whether the driver is "Alert" or "Drowsy".
+A real-time **Driver Drowsiness Detection System** that uses computer vision and deep learning to monitor a driver through a webcam, detect signs of drowsiness, and trigger a sound alarm when drowsiness is detected.
 
-## Prerequisites
+The goal of the project is to demonstrate how AI-based monitoring can be used to identify driver fatigue and provide an immediate warning that may help reduce accidents caused by drowsy driving.
 
-*   **Python:** 3.10 or higher recommended.
-*   **Hardware:** A computer with a webcam.
-*   **Model Weights:** Ensure `driver_sleep_resnet18.pth` is present in the project directory.
+## Features
+
+* Real-time monitoring using a webcam
+* Detects driver drowsiness from the camera feed
+* Uses a trained **ResNet18** deep learning model for detection
+* Provides a sound alarm when drowsiness is detected
+* Displays the webcam feed for real-time monitoring
+* Supports local execution using Python
+* Includes Docker configuration for containerized deployment
+
+## Technologies Used
+
+* **Python**
+* **OpenCV** – Webcam capture and image processing
+* **PyTorch** – Deep learning model inference
+* **ResNet18** – Neural network architecture used for drowsiness detection
+* **Docker** – Containerization
+* **Webcam** – Real-time video input
+
+## Project Structure
+
+```text
+Driver-Drowsiness/
+│
+├── Dockerfile
+├── README.md
+├── driver_sleep_resnet18.pth
+├── requirements.txt
+└── test_webcam.py
+```
+
+### File Description
+
+* `test_webcam.py` – Main Python program used for real-time webcam-based drowsiness detection.
+* `driver_sleep_resnet18.pth` – Trained ResNet18 model weights used for classification.
+* `requirements.txt` – Python dependencies required to run the project.
+* `Dockerfile` – Configuration for running the application inside a Docker container.
+
+## How It Works
+
+1. The webcam continuously captures video frames of the driver.
+2. The captured frames are processed and provided to the trained ResNet18 model.
+3. The model analyzes the input to determine whether the driver is showing signs of drowsiness.
+4. When drowsiness is detected, the system triggers a **sound alarm** to alert the driver.
+5. Monitoring continues in real time through the webcam feed.
 
 ## Installation
 
-1.  **Clone or Download the repository** to your local machine.
+### 1. Clone the Repository
 
-2.  **Install Dependencies:**
-    Open a terminal in the project folder and run:
-    ```bash
-    pip install -r requirements.txt
-    ```
-    This will install `torch`, `torchvision`, `opencv-python`, and `numpy`.
+```bash
+git clone https://github.com/JoRolando/Driver-Drowsiness.git
+cd Driver-Drowsiness
+```
 
-## Usage / Step-by-Step Procedure
+### 2. Install Dependencies
 
-1.  **Connect your Webcam:** Ensure your webcam is connected and accessible.
+Make sure Python is installed, then run:
 
-2.  **Run the script:**
-    Execute the Python script to start the detection:
-    ```bash
-    python test_webcam.py
-    ```
+```bash
+pip install -r requirements.txt
+```
 
-3.  **Operation:**
-    *   A window titled "Driver Drowsiness Detection" will appear.
-    *   The system will display the live video feed.
-    *   A text label at the top-left will show the status:
-        *   **Alert 🙂**
-        *   **Drowsy 😴**
+### 3. Run the Application
 
-4.  **Stop the functionality:**
-    *   Focus on the video window.
-    *   Press the **`q`** key on your keyboard to close the window and stop the script.
+Connect or enable your webcam and run:
 
-## Outcomes
+```bash
+python test_webcam.py
+```
 
-*   **Real-time Feedback:** The system analyzes the driver's face (or whatever the camera is pointing at) and updates the status label instantaneously.
-*   **Visual Alert:** The text overlay serves as a visual indicator of the predicted state.
+## Requirements
 
-## Docker (Optional)
+* Python
+* Webcam
+* OpenCV
+* PyTorch
+* Required Python packages listed in `requirements.txt`
 
-You can also run this application in a Docker container, but you need to configure it to access the host's X server (for display) and the webcam device.
+## Model
 
-1.  **Build the image:**
-    ```bash
-    docker build -t drowsy-detector .
-    ```
+The system uses a trained **ResNet18** model. The model weights are stored in:
 
-2.  **Run the container:**
-    *   *Note: This command varies by OS locally due to webcam and display access. The following is a general example for Linux systems.*
-    ```bash
-    docker run --device=/dev/video0 -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix drowsy-detector
-    ```
+```text
+driver_sleep_resnet18.pth
+```
+
+The trained model is loaded by the application and used to perform drowsiness detection on frames captured from the webcam.
+
+## Future Improvements
+
+* Improve detection accuracy under different lighting conditions
+* Add more robust face and eye tracking
+* Reduce false drowsiness detections
+* Add configurable alarm settings
+* Store drowsiness events for later analysis
+* Optimize the system for deployment on edge devices
+* Develop a dashboard for monitoring detection statistics
+
+## Team Project
+
+This project was developed collaboratively as a team project.
+
+## Disclaimer
+
+This project is intended for educational and experimental purposes. It should not be considered a replacement for certified driver-monitoring or automotive safety systems.
